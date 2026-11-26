@@ -954,6 +954,32 @@ button:focus-visible {
 }
 
 /* Promise Checklist */
+#p5 {
+  padding-bottom: 150px !important;
+}
+
+#toGift {
+  margin-top: 24px;
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 5;
+}
+
+.pulse-gold {
+  animation: pulseGold 1.8s infinite alternate;
+}
+
+@keyframes pulseGold {
+  from {
+    box-shadow: 0 8px 24px rgba(255, 159, 138, 0.35), 0 0 15px rgba(255, 214, 107, 0.25);
+    transform: scale(1);
+  }
+  to {
+    box-shadow: 0 12px 35px rgba(255, 159, 138, 0.6), 0 0 30px rgba(255, 214, 107, 0.6);
+    transform: scale(1.05);
+  }
+}
+
 .grp {
   width: 100%;
   max-width: 480px;
@@ -994,10 +1020,11 @@ button:focus-visible {
   height: 24px;
   border-radius: 50%;
   border: 2px solid var(--dim);
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-style: normal;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   color: #000;
   transition: all 0.25s;

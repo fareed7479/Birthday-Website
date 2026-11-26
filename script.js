@@ -210,6 +210,12 @@ function show(i) {
     later(() => $("wb").classList.add("on"), 200);
   }
   if (i === 8) { sparkles(); resetEnv(); }
+  if (i === 9) {
+    if (sealed >= total) {
+      const tg = $("toGift");
+      if (tg) tg.hidden = false;
+    }
+  }
 }
 
 document.querySelectorAll("[data-go]").forEach(b => {
@@ -422,6 +428,41 @@ stack.addEventListener("pointerleave", () => {
 
 // Promises Screen
 let sealed = 0; const total = MINE.length + YOURS.length;
+const pCount = $("pCount");
+function updatePCount() {
+  if (pCount) {
+    pCount.textContent = sealed < total ? `Tap each one to seal it (${sealed}/${total})` : "All promises sealed forever! 💖";
+  }
+}
+updatePCount();
+
+function sealAllPromises() {
+  document.querySelectorAll(".pr").forEach(b => {
+    if (!b.classList.contains("sealed")) {
+      b.classList.add("sealed");
+      const icon = b.querySelector("i");
+      if (icon) icon.textContent = "✓";
+      sealed++;
+    }
+  });
+  updatePCount();
+  say(9, "Sealed forever!", "joy", "laugh");
+  sfx.fanfare();
+  confetti();
+  const tg = $("toGift");
+  if (tg) {
+    tg.hidden = false;
+    tg.classList.add("pulse-gold");
+    setTimeout(() => tg.scrollIntoView({ behavior: "smooth", block: "center" }), 150);
+  }
+}
+
+if (pCount) {
+  pCount.onclick = () => {
+    if (sealed < total) sealAllPromises();
+  };
+}
+
 [["g1", MINE], ["g2", YOURS]].forEach(([g, arr]) => arr.forEach(t => {
   const b = document.createElement("button");
   b.className = "pr";
@@ -430,18 +471,34 @@ let sealed = 0; const total = MINE.length + YOURS.length;
     if (b.classList.contains("sealed")) return;
     sfx.chime();
     b.classList.add("sealed");
-    b.firstChild.textContent = "✓";
+    const icon = b.querySelector("i");
+    if (icon) icon.textContent = "✓";
     sealed++;
+    updatePCount();
     say(9, 0, 0, "wink");
-    if (sealed === total) {
+    if (sealed >= total) {
       say(9, "Sealed forever!", "joy", "laugh");
       sfx.fanfare();
       confetti();
-      $("toGift").hidden = false;
+      const tg = $("toGift");
+      if (tg) {
+        tg.hidden = false;
+        tg.classList.add("pulse-gold");
+        setTimeout(() => tg.scrollIntoView({ behavior: "smooth", block: "center" }), 150);
+      }
     }
   };
   $(g).appendChild(b);
 }));
+
+const tg = $("toGift");
+if (tg) {
+  tg.onclick = (e) => {
+    e.stopPropagation();
+    sfx.tap();
+    show(10);
+  };
+}
 
 // Gift Box Screen
 let gt = 0;
